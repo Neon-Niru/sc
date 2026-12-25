@@ -64,6 +64,10 @@ export function createWorker({
   return {
     async fetch(request, env) {
       const u = new URL(request.url);
+      // Read-only partner list so /map never gets a 404 when it checks the count.
+      if (u.pathname === '/api/partners' && request.method === 'GET') {
+        return json({ ok: true, items: [], partners: [], total: 0 });
+      }
       if (u.pathname.startsWith('/api/')) {
         try {
           const result = await build(env)(request, u);

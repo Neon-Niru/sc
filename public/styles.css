@@ -404,3 +404,84 @@
  .scan-counts{grid-template-columns:repeat(2,1fr)}
  .explore-panel .sun-block,.explore-panel .insight-card,.explore-panel .search-hint,.explore-panel .travel-mode{padding:11px}
 }
+
+/* ===== Pass 2: hidden map title bar, wider sidebar, hover capsules, voice control ===== */
+/* Homepage: tilted blurred India map background and sliding title bar */
+.welcome{position:relative;isolation:isolate}
+.home-map{position:absolute;inset:0;z-index:0;opacity:.42;filter:blur(3px) saturate(.9);transform:scale(1.08);pointer-events:none}
+.welcome:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(246,247,239,.5),rgba(246,247,239,.94) 68%);pointer-events:none}
+.welcome>*:not(.home-map){position:relative;z-index:2}
+.landing-nav{animation:landingSlideIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes landingSlideIn{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* Map title bar: slides out and stays completely hidden on /map */
+.app-shell .app-header{overflow:hidden;transition:height .38s ease,flex-basis .38s ease,transform .38s ease,opacity .3s ease,padding .38s ease;will-change:height,transform}
+.app-shell.header-hidden .app-header{height:0!important;flex:0 0 0!important;min-height:0;padding-top:0;padding-bottom:0;transform:translateY(-100%);opacity:0;border-bottom:0;pointer-events:none}
+
+/* Wider expanded sidebar */
+.explore-panel{width:336px;flex:0 0 336px}
+.workspace{grid-template-columns:336px minmax(0,1fr)}
+.app-shell.route-open .workspace{grid-template-columns:336px minmax(285px,340px) minmax(0,1fr)}
+.explore-panel .sidebar-main{padding:18px 20px 20px}
+@media(max-width:850px) and (min-width:601px){
+ .explore-panel{width:300px;flex-basis:300px}
+ .workspace{grid-template-columns:300px minmax(0,1fr)}
+ .app-shell.route-open .workspace{grid-template-columns:300px minmax(0,1fr)}
+}
+/* Main sidebar view: primary nav only, footer actions at the bottom */
+.sidebar-main .primary-nav{margin:12px 0 14px;display:flex;flex-direction:column;gap:6px}
+.sidebar-main .nav-item{min-height:44px;font-size:12px}
+.sidebar-actions{margin-top:auto;display:grid;gap:8px;padding-top:16px;border-top:1px solid rgba(198,237,139,.14)}
+.sidebar-action{display:flex;align-items:center;gap:8px;width:100%;padding:11px 12px;border:1px solid rgba(198,237,139,.22);border-radius:10px;background:linear-gradient(135deg,rgba(40,92,67,.36),rgba(12,31,23,.52));color:#eaf7df;font-size:11px;font-weight:800;text-align:left;transition:background .2s,transform .2s}
+.sidebar-action:hover,.sidebar-action:focus-visible{background:linear-gradient(135deg,rgba(198,237,139,.24),rgba(40,92,67,.55));color:#f7ffe9;outline:0;transform:translateY(-1px)}
+.sidebar-hidden-data{display:none!important}
+/* When a mode opens, the ENTIRE sidebar becomes that mode view */
+.sidebar-main.workflow-active .sidebar-brand-row,
+.sidebar-main.workflow-active .primary-nav,
+.sidebar-main.workflow-active .sidebar-actions{display:none!important}
+.sidebar-main.workflow-active .workflow-view:not(.hidden){display:block;animation:viewIn .22s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.view-back{flex:none;width:32px;height:32px;border-radius:10px;border:1px solid rgba(198,237,139,.25);background:rgba(198,237,139,.1);color:#eaf7df;font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
+.view-back:hover,.view-back:focus-visible{background:rgba(198,237,139,.24);color:#0c1f17;outline:0}
+.scan-title-row{display:flex;align-items:center;gap:10px}
+.scan-title-row h1{margin:0!important}
+.view-heading.with-back{display:flex;align-items:flex-start;gap:10px}
+.view-heading.with-back>div{min-width:0}
+
+/* Map search floating where the hidden title bar used to hold it */
+.map-search{position:absolute;z-index:7;top:12px;right:110px;width:min(320px,42vw)}
+.map-search .header-search{max-width:none;width:100%;height:42px;flex:none;backdrop-filter:blur(12px)}
+.map-search .suggestions{top:46px}
+
+/* Borderless top-right Voice control */
+.voice-btn{position:absolute;z-index:8;top:14px;right:18px;display:flex;align-items:center;gap:6px;border:0;background:none;padding:4px 2px;color:#f6fbe9;font:800 12px/1.2 'DM Sans',sans-serif;letter-spacing:.02em;text-shadow:0 1px 3px rgba(4,15,10,.95),0 0 14px rgba(4,15,10,.75);cursor:pointer}
+.voice-btn:hover,.voice-btn:focus-visible{color:#c6ed8b;outline:0}
+
+/* Right-side vertical bubble menu with hover capsules */
+.map-floats{right:16px;top:78px;align-items:flex-end;gap:10px}
+.float-btn{position:relative;display:flex!important;align-items:center;justify-content:flex-start;width:46px;height:46px;min-width:46px;min-height:46px;padding:0;border-radius:23px;overflow:hidden;gap:0;transform-origin:right center;transition:width .28s cubic-bezier(.2,.8,.2,1),transform .28s ease,background .25s,color .25s,border-color .25s,box-shadow .25s}
+.float-btn .float-icon{flex:0 0 44px;display:grid;place-items:center;font-size:16px;line-height:1;transition:transform .28s ease}
+.float-btn .float-label{opacity:0;max-width:0;overflow:hidden;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.01em;transform:translateX(6px);transition:opacity .18s ease,max-width .28s ease,transform .22s ease}
+.float-btn:hover,.float-btn:focus-visible{width:148px;transform:rotate(-4deg) translateX(-2px);background:linear-gradient(145deg,rgba(198,237,139,.92),rgba(158,212,110,.82));color:#0c1f17;border-color:#c6ed8b;outline:0;box-shadow:0 10px 24px rgba(3,14,9,.42)}
+.float-btn:hover .float-label,.float-btn:focus-visible .float-label{opacity:1;max-width:100px;transform:translateX(0);padding-right:14px}
+.float-btn:hover .float-icon,.float-btn:focus-visible .float-icon{transform:rotate(4deg)}
+.float-btn.active{background:linear-gradient(145deg,#c6ed8b,#9ed46e);color:#0c1f17;border-color:#c6ed8b}
+.float-btn.active .float-icon{font-size:13px;font-weight:800}
+#mobileMenuBtn{display:flex!important}
+.arc-item{transition-delay:calc((3 - var(--i)) * 34ms)}
+/* Softer GPS accuracy ring */
+.user-location-accuracy{border:1px solid rgba(198,237,139,.28);background:radial-gradient(circle,rgba(198,237,139,.16),rgba(198,237,139,.04) 72%);box-shadow:0 0 0 1px rgba(198,237,139,.08);pointer-events:none}
+
+@media(max-width:850px){
+ .map-search{top:46px;left:10px;right:10px;width:auto}
+}
+@media(max-width:600px){
+ .map-floats{right:10px;top:58px;gap:7px}
+ .float-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+ .float-btn:hover,.float-btn:focus-visible{width:140px}
+ .voice-btn{top:10px;right:12px;font-size:11px}
+ .map-search{top:40px;left:10px;right:10px}
+ .explore-panel{width:min(340px,90vw)!important}
+ .explore-panel.is-collapsed{width:min(340px,90vw)!important}
+ .scan-title-row h1{font-size:38px!important}
+}
