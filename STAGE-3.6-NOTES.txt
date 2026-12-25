@@ -1,0 +1,78 @@
+Shade Commons — Stage 3.6 restored foundation (cleaned, non-shade work complete)
+
+Restored from shade-commons-stage3.6-combined.zip into a separate working copy;
+the v2.1.0 tree remains untouched as rollback reference.
+
+Retained from Stage 3.6:
+- 2D MapLibre GL 5.6.1 + OpenFreeMap Liberty map (pitch:0, maxPitch:0).
+- Explore Places / multi-stop, GPS, Track Me, place search, walking and cycling routing,
+  unified directions panel with close/reopen, 7-day weather, optional read-aloud.
+
+Removed:
+- Community contributions, tree reports, partner/pledge/sponsored placements, demo auth,
+  voice commands, /sheet, related API endpoints, Resend email integration,
+  personal email secrets, car/transit route modes, 3D/pitched map claims.
+
+Changes in this pass:
+- Shared Node/Worker API contracts (lib/contracts.js, lib/handlers.js) with aligned
+  validation, provider timeouts, rate-limit-safe generic errors, no leaked upstream
+  bodies or secrets, and cache keys covering all input dimensions.
+- Valhalla alternates (up to 2, direct 2-point pedestrian/bicycle only, defensive
+  normalization, backward-compatible top-level route fields + routes[], no fabricated routes).
+- Expanded Open-Meteo hourly series and timezone-aware 7-day daily forecast.
+- Service worker cache bumped to v5; /api/ network-only, no POST caching, no HTML
+  fallback for API or offline navigation, old caches cleared on activate.
+- Frontend alternatives UI and explicit "Shade comparison unavailable — insufficient
+  validated shade data" messaging.
+- node:test suite ("npm test", 16 cases) including deterministic localhost-only dev-key gating.
+- Localhost-only ShadeMap browser spike (dev/shademap.html, dev/shademap-spike.js) and
+  updated docs including evidence-labelled SHADE-ENGINE-SPIKE.md.
+
+Verification performed:
+- node --check on server.js, worker.js, lib/contracts.js, lib/handlers.js,
+  public/app.js and public/sw.js passed.
+- npm test: 15/15 node:test cases passed (contracts, Node server, Worker).
+- Live server smoke on http://localhost:3100: /api/health 200; invalid /api/route
+  400; /api/route direct walking/cycling 200 with 3 provider-returned routes
+  (primary + 2 alternates) and real turn instructions; multipoint /api/route 200
+  with 1 route and no alternates; /api/weather 200 with 168 hourly + 7 daily rows;
+  /api/shade 200 with 654 mapped candidates; /api/search 200; removed /api/contributions 404.
+- These live checks uncovered and fixed two upstream-contract issues: Valhalla
+  alternates arrive wrapped as { trip: {...} }, and directions_type=instructions
+  (not maneuvers) is required for populated instruction text on the public Valhalla.
+- Headless Chrome WebGL browser smoke on http://localhost:3100: landing, 2D
+  MapLibre GL 5.6.1 map (pitch 0, maxPitch 0), GPS, Track Me, Valhalla routes
+  and alternatives with real turn instructions, close/reopen directions, weather,
+  SW v5 registration and 390px mobile layout passed with zero console errors.
+- Localhost ShadeMap 0.68.2 browser spike: /sdk/load key validation 200;
+  init 2288ms with 30 building features; time-specific setDate/idle/isPositionInSun/
+  isPositionInShade verified at Chennai Egmore and Tambaram for 08:00 and 13:00 IST
+  with repeatability and viewport guard; 8-run setDate+idle median ~180ms
+  (11-431ms) on software WebGL. getHoursOfSun not tested in valid sunExposure config.
+
+Final MVP sprint changes:
+- lib/contracts.js: Overpass also queries public benches/rest areas; normalized items now
+  carry role (rest_point vs shade_candidate) and OSM-tag access classification
+  (public / unknown / restricted). Covered walkways remain shade sources only.
+- public/app.js, map.html, styles.css: fastest route badge + added travel time vs
+  fastest for each alternative, exact shade-unavailable UI message, separate
+  Potential Rest Point / Mapped Shade Candidate labels with access status,
+  restricted locations excluded from recommendations, public bench filter/legend.
+- public/dev-shade.js + map.html: opt-in localhost-only ShadeMap preview on the real
+  MapLibre map via ?shadeDev=1, labelled building/terrain-only, no key in source,
+  inactive on normal /map and outside loopback.
+- public/sw.js bumped to shade-commons-shell-v6; npm test 17/17 passing.
+- Browser verification on http://localhost:3100: destination search, walking and
+  cycling routes with 3 Valhalla routes each, FASTEST badge and +4 / +12 min
+  trade-off, alternative selection updating geometry/meta/steps, close/reopen,
+  GPS/Track Me, weather, rest-point popup, Explore Places, mobile layout, SW v6,
+  zero console errors. /map?shadeDev=1 verified Egmore 08:00 shaded -> 13:00 sun
+  with 30 building features, Tambaram 9 features, repeatability, viewport guard.
+
+Verification limitations:
+- ShadeMap verification covers building/terrain shadows only on localhost.
+  Tree-canopy shadows failed verification (no canopySource; setBelowCanopy
+  changed 0 of 169 samples in Semmozhi Poonga and 0 of 169 at Chennai Egmore).
+- ShadeMap production gate remains blocked: localhost-only JWT, custom-domain/app
+  whitelisting and paid licensing required. Route shade exposure is NOT permitted;
+  see SHADE-ENGINE-SPIKE.md for VERIFIED / FAILED / NOT TESTED / BLOCKED details.

@@ -1,0 +1,19 @@
+{
+  "name": "shade-commons-stage36-restored",
+  "version": "3.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "2D shade-candidate discovery, place exploration and walking/cycling routes (Stage 3.6 restored foundation)",
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

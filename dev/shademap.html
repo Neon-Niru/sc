@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShadeCommons — ShadeMap / MapLibre localhost spike</title>
+  <link href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <style>
+    html,body{margin:0;height:100%;font:13px system-ui,sans-serif;background:#10251d;color:#eef4ee}
+    #map{position:absolute;inset:0}
+    #status{position:absolute;top:8px;left:8px;z-index:5;background:#ffffffee;color:#1b3526;padding:8px 12px;border-radius:8px;max-width:460px;white-space:pre-wrap;font:12px ui-monospace,monospace}
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="status">Booting localhost ShadeMap spike…</div>
+  <script src="/dev/shademap-key.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/mapbox-gl-shadow-simulator@0.68.2/dist/mapbox-gl-shadow-simulator.umd.min.js"></script>
+  <script src="/dev/spike/shademap-spike.js"></script>
+</body>
+</html>
